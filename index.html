@@ -303,3 +303,71 @@ footer p{margin:0 0 8px}
     <p class="kicker">Your week</p>
     <h2 class="sec">Seven days of training</h2>
     <p class="sub">Total score per day, out of 400. Tap a day to see the four games behind it.</p>
+    <div class="strip" id="weekStrip"></div>
+    <div class="card daydetail" id="dayDetail">Tap a day above to see its games.</div>
+  </section>
+
+  <!-- bests -->
+  <section id="bests">
+    <p class="kicker">Personal bests</p>
+    <h2 class="sec">The numbers to beat</h2>
+    <p class="sub">Your best score in each game, ever. Beat one and the tile turns gold.</p>
+    <div class="bestgrid" id="bestGrid"></div>
+  </section>
+
+  <!-- photo band -->
+  <div class="band">
+    <div class="ph"><img src="brainkit-flatlay.webp" alt="A wooden puzzle, playing cards, notebook, pocket watch and coffee on cream linen" onerror="this.style.display='none'"></div>
+  </div>
+
+  <!-- guides -->
+  <section id="guides">
+    <p class="kicker">The honest bit</p>
+    <h2 class="sec">What actually keeps a brain sharp</h2>
+    <p class="sub">Games train the skill you practise. These six habits do the heavy lifting — and they cost nothing.</p>
+    <div class="guides" id="guideGrid"></div>
+  </section>
+
+  <!-- data -->
+  <section id="data">
+    <p class="kicker">Your data</p>
+    <h2 class="sec">It lives on your device</h2>
+    <p class="sub">No account, no server, nothing uploaded. Scores, bests and streaks are stored in this browser only.</p>
+    <div class="datagrid">
+      <div class="card datacard">
+        <h3>Share your week</h3>
+        <p>Copy a plain-text summary of today and this week — paste it anywhere.</p>
+        <button class="btn btn-ghost btn-sm" id="copySummary" type="button">Copy summary</button>
+      </div>
+      <div class="card datacard">
+        <h3>Remove sample days</h3>
+        <p>This app ships with six sample days so you can see how it looks. Remove them to start clean.</p>
+        <button class="btn btn-ghost btn-sm" id="removeSamples" type="button">Remove samples</button>
+      </div>
+      <div class="card datacard">
+        <h3>Erase everything</h3>
+        <p>Two taps wipes every score, best and streak from this device. There is no undo.</p>
+        <button class="btn btn-ghost btn-sm" id="eraseAll" type="button">Erase all data</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>BrainKit</b> is a training companion, not a medical test. These games measure how you play today — they cannot diagnose memory problems, ADHD, or anything else. If you are worried about your memory, talk to a doctor.</p>
+    <p>Built as a single file. Your scores never leave this device. The World Chess Championship is on this week — Gukesh drew Game 9 against Sindarov on 5 Dec 2026 — and sharp minds win slow games. That is the whole point of this app.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+/* BrainKit — four quick brain games, one daily workout. All state in localStorage. */
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const LS='brainkit-v1';
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function pad2(n){return String(n).padStart(2,'0');}
+function localISO(d){return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function todayStr(){return localISO(new Date());}
+function dayStr(off){const d=new Date();d.setDate(d.getDate()+off);return localISO(d);}
+function fmtDay(iso){const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
