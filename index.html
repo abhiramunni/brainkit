@@ -235,3 +235,71 @@ footer p{margin:0 0 8px}
 <header class="top">
   <div class="topin">
     <a class="brand" href="./">
+      <span class="mark"><svg viewBox="0 0 64 64" fill="none" stroke="#FAF6EF" stroke-width="4" stroke-linecap="round"><path d="M32 13c-9 0-16 7-16 16 0 3 1 6 2 8-1 2-1 5 0 7 2 6 8 9 14 9s12-3 14-9c1-2 1-5 0-7 1-2 2-5 2-8 0-9-7-16-16-16z"/><path d="M32 18v28M24 24c3 2 5 5 5 9M40 24c-3 2-5 5-5 9" stroke-width="3"/></svg></span>
+      <span><b>BrainKit</b><small>Daily brain workout</small></span>
+    </a>
+    <span class="streakpill" id="streakPill" title="Days in a row with a completed workout">
+      <svg viewBox="0 0 24 24" fill="#C05F33"><path d="M12 2c1 3-2 4-2 7 0 1 .5 2 1.5 2C10 11 9 9.5 9 8 6 10 5 13 5 15a7 7 0 0 0 14 0c0-2-.8-3.6-2-5-.3 1.2-1 2-2 2 .8-2 .5-5-3-10z"/></svg>
+      <span id="streakNum">0</span>&nbsp;day streak
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- hero -->
+  <div class="hero">
+    <div class="ph"><img src="brainkit-hero.webp" alt="A young man studying a chess board in golden morning light" onerror="this.style.display='none'"></div>
+    <div class="veil"></div>
+    <div class="copy">
+      <h1>Five minutes a day.<br>A sharper you.</h1>
+      <p>Four quick games that train memory, focus, reaction and recall — scored honestly, saved on your device, and done before your coffee cools.</p>
+    </div>
+  </div>
+
+  <!-- score band -->
+  <div class="scoreband">
+    <div class="card scorecard">
+      <div class="ringwrap">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+          <circle cx="75" cy="75" r="62" fill="none" stroke="#EFE6D2" stroke-width="11"/>
+          <circle id="ringFg" cx="75" cy="75" r="62" fill="none" stroke="#C05F33" stroke-width="11" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+        </svg>
+        <div class="num"><b id="todayTotal">0</b><span>of 400 today</span></div>
+      </div>
+      <h3 id="totalLabel">Not started yet</h3>
+      <p id="totalHint">Play a game to set today&rsquo;s score.</p>
+    </div>
+    <div class="card todaycard">
+      <div class="row">
+        <h3>Today&rsquo;s workout</h3>
+        <span class="pill" id="todayCount">0 of 4 games done</span>
+      </div>
+      <div class="progressline"><i id="todayBar" style="width:0%"></i></div>
+      <div class="dots" id="gameDots"></div>
+      <p class="meaning" id="meaningLine">Four games, about five minutes. <b>Memory</b> first, then <b>Stroop</b>, <b>Reaction</b> and <b>Sequence</b> — or tap any game below and play it on its own.</p>
+      <div><button class="btn btn-primary" id="startWorkout" type="button">Start today&rsquo;s workout</button></div>
+    </div>
+  </div>
+
+  <!-- games -->
+  <section id="games">
+    <p class="kicker">The four games</p>
+    <h2 class="sec">Pick a game. Any game.</h2>
+    <p class="sub">Each game trains one thing, takes about a minute, and scores out of 100. Your best score is kept on this device.</p>
+    <div class="games" id="gameCards"></div>
+  </section>
+
+  <!-- stage -->
+  <div id="stage" class="card" aria-live="polite">
+    <div class="stagehead">
+      <div><h3 id="stageTitle">Memory Match</h3><span class="tag" id="stageTag"></span></div>
+      <button class="xbtn" id="stageClose" type="button" aria-label="Close game">×</button>
+    </div>
+    <div class="stagebody" id="stageBody"></div>
+  </div>
+
+  <!-- week strip -->
+  <section id="week">
+    <p class="kicker">Your week</p>
+    <h2 class="sec">Seven days of training</h2>
+    <p class="sub">Total score per day, out of 400. Tap a day to see the four games behind it.</p>
