@@ -797,3 +797,82 @@ function renderSequence(){
     '<div class="seqgrid">';
   for(let i=0;i<9;i++){
     const cls=seq.input.indexOf(i)>=0&&seq.input[seq.input.length-1]===i?' lit':'';
+    html+='<button type="button" class="pad'+cls+'" data-pad="'+i+'" aria-label="Pad '+(i+1)+'"></button>';
+  }
+  html+='</div><p class="center mut" style="margin-top:14px;font-size:13.5px">Clear 7 levels (up to 9 steps) for a perfect 100.</p>';
+  body.innerHTML=html;
+  body.querySelectorAll('.pad').forEach(p=>p.addEventListener('click',()=>seqTap(parseInt(p.getAttribute('data-pad'),10))));
+}
+function seqTap(n){
+  if(seq.done||seq.showing)return;
+  const k=seq.input.length;
+  seq.input.push(n);
+  lightPad(n);
+  setTimeout(()=>unlightPad(n),300);
+  if(seq.input[k]!==seq.sequence[k]){
+    finishSequence(false);
+    return;
+  }
+  if(seq.input.length===seq.sequence.length){
+    seq.successes++;
+    if(seq.successes>=7){finishSequence(true);return;}
+    seq.token++;
+    nextSeqLevel();
+  }else{
+    renderSequence();
+  }
+}
+function finishSequence(won){
+  seq.done=true;
+  seq.token++;
+  const score=scoreSequence(seq.successes);
+  showResult('sequence',score,won?
+    'Perfect run — you cleared <b>all 7 levels</b>, up to 9 steps. That is the top of the scale.':
+    'You cleared <b>'+seq.successes+' level'+(seq.successes===1?'':'s')+'</b> before the sequence tripped you up. Each cleared level is worth 15 points.');
+}
+
+/* ---------- workout, data, init ---------- */
+function startWorkout(){
+  const t=state.workouts[todayStr()]||{};
+  const next=ORDER.find(g=>t[g]==null)||'memory';
+  openGame(next,true);
+}
+function copySummary(){
+  const t=state.workouts[todayStr()]||{};
+  const lines=['BrainKit — '+fmtDay(todayStr())];
+  ORDER.forEach(g=>lines.push(GAMES[g].name+': '+(t[g]!=null?t[g]+' / 100':'not played yet')));
+  lines.push('Today total: '+totalOf(t)+' of 400');
+  lines.push('Streak: '+streak()+' days');
+  const bests=ORDER.map(g=>GAMES[g].short+' '+(state.best[g]||0)).join(', ');
+  lines.push('Personal bests: '+bests);
+  const text=lines.join('\n');
+  const done=function(){toast('Summary copied');};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});}
+  else{fallbackCopy(text);done();}
+}
+function fallbackCopy(text){
+  try{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}
+}
+let eraseArmed=false;
+function init(){
+  load();
+  renderAll();
+  initIntro();
+  $('#stageClose').addEventListener('click',closeStage);
+  $('#startWorkout').addEventListener('click',startWorkout);
+  $('#coachNext').addEventListener('click',()=>{if(coachIdx<2){coachIdx++;paintCoach();}else{closeCoach();}});
+  $('#coachSkip').addEventListener('click',closeCoach);
+  $('#copySummary').addEventListener('click',copySummary);
+  $('#removeSamples').addEventListener('click',()=>{
+    if(!state.samples){toast('Samples already removed');return;}
+    SEED_DAYS.forEach(d=>{delete state.workouts[d];});
+    state.samples=false;
+    ORDER.forEach(g=>{
+      const vals=Object.keys(state.workouts).map(d=>state.workouts[d][g]).filter(v=>v!=null);
+      state.best[g]=vals.length?Math.max.apply(null,vals):0;
+    });
+    save();renderAll();toast('Sample days removed');
+  });
+  $('#eraseAll').addEventListener('click',function(){
+    if(!eraseArmed){eraseArmed=true;this.textContent='Tap again to erase everything';setTimeout(()=>{eraseArmed=false;this.textContent='Erase all data';},4000);return;}
+    try{localStorage.removeItem(LS);}catch(e){}
