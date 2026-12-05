@@ -178,3 +178,60 @@ h2.sec{font-size:clamp(26px,5vw,36px);margin:0 0 6px;font-weight:700;line-height
 .besttile .n small{font-size:16px;color:var(--mut)}
 .besttile p{margin:0 0 12px;color:var(--mut);font-size:13px}
 /* ---------- photo band + guides ---------- */
+.band{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin-top:34px}
+.band .ph{height:220px;overflow:hidden}
+.band .ph img{width:100%;height:100%;object-fit:cover;animation:kenburns 30s ease-in-out infinite alternate}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.guides{grid-template-columns:1fr}}
+.guide{padding:20px}
+.guide h3{margin:0 0 6px;font-size:19px}
+.guide p{margin:0;color:var(--mut);font-size:14.5px}
+.guide .try{margin-top:12px;font-size:13.5px;background:#F6EEDD;border-radius:10px;padding:10px 12px;color:var(--ink2)}
+.guide .try b{color:var(--terra)}
+/* ---------- data & footer ---------- */
+.datagrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.datagrid{grid-template-columns:1fr}}
+.datacard{padding:20px}
+.datacard h3{margin:0 0 6px;font-size:18px}
+.datacard p{margin:0 0 14px;color:var(--mut);font-size:14px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 10px;color:var(--mut);font-size:13.5px}
+footer p{margin:0 0 8px}
+/* ---------- coach ---------- */
+#coach{position:fixed;inset:0;z-index:150;background:rgba(30,20,10,.55);display:none;align-items:flex-end;justify-content:center;padding:18px}
+#coach.open{display:flex}
+.coachcard{background:var(--card);border-radius:20px;max-width:480px;width:100%;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .4s ease both}
+.coachcard .step{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze);font-weight:800}
+.coachcard h3{font-size:24px;margin:8px 0 6px}
+.coachcard p{color:var(--mut);margin:0 0 18px}
+.coachcard .row{display:flex;gap:10px;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#FAF6EF;padding:12px 20px;border-radius:99px;font-size:14px;font-weight:600;z-index:180;opacity:0;transition:all .35s ease;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+
+<!-- intro -->
+<div id="intro" role="dialog" aria-label="Welcome to BrainKit">
+  <div class="logo"><svg viewBox="0 0 64 64" fill="none" stroke="#FAF6EF" stroke-width="3.5" stroke-linecap="round"><path d="M32 13c-9 0-16 7-16 16 0 3 1 6 2 8-1 2-1 5 0 7 2 6 8 9 14 9s12-3 14-9c1-2 1-5 0-7 1-2 2-5 2-8 0-9-7-16-16-16z"/><path d="M32 18v28M24 24c3 2 5 5 5 9M40 24c-3 2-5 5-5 9M26 40c2-2 4-2 6 0M38 40c-2-2-4-2-6 0" stroke-width="2.5"/></svg></div>
+  <h1>BrainKit</h1>
+  <p>Five minutes a day. A sharper you.</p>
+  <div class="bar"><i></i></div>
+  <button class="skip" id="introSkip" type="button">Tap to skip</button>
+</div>
+
+<!-- coach -->
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div class="coachcard">
+    <div class="step" id="coachStep">Step 1 of 3</div>
+    <h3 id="coachTitle">Four games, five minutes</h3>
+    <p id="coachText">Memory, focus, reaction and recall — one short game each. Play one, or run the whole workout in order.</p>
+    <div class="row">
+      <button class="btn btn-ghost btn-sm" id="coachSkip" type="button">Skip tour</button>
+      <button class="btn btn-primary btn-sm" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<header class="top">
+  <div class="topin">
+    <a class="brand" href="./">
