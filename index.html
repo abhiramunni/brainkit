@@ -83,3 +83,50 @@ h2.sec{font-size:clamp(26px,5vw,36px);margin:0 0 6px;font-weight:700;line-height
 .todaycard .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .todaycard h3{margin:0;font-size:19px}
 .dots{display:flex;gap:8px}
+.dot{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mut)}
+.dot.done{background:var(--sage);border-color:var(--sage);color:#fff}
+.dot.done svg{width:18px;height:18px}
+.progressline{height:10px;background:#EFE6D2;border-radius:99px;overflow:hidden}
+.progressline i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--terra));border-radius:99px;transition:width .6s ease}
+.meaning{font-size:15px;color:var(--ink2)}
+.meaning b{color:var(--terra)}
+/* ---------- game cards ---------- */
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:640px){.games{grid-template-columns:1fr}.scoreband{grid-template-columns:1fr}}
+.gcard{padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.gcard::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--gc,var(--bronze))}
+.gcard .ic{width:52px;height:52px;border-radius:14px;background:var(--gcbg,#F6E8D2);display:flex;align-items:center;justify-content:center}
+.gcard .ic svg{width:28px;height:28px}
+.gcard h3{margin:0;font-size:21px}
+.gcard p{margin:0;color:var(--mut);font-size:14.5px;flex:1}
+.gcard .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.best{font-size:13px;color:var(--mut)}
+.best b{color:var(--ink);font-size:16px}
+</style>
+</head>
+<body>
+<style>
+/* ---------- game stage ---------- */
+#stage{display:none;margin-top:26px}
+#stage.open{display:block;animation:rise .45s ease both}
+.stagehead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.stagehead h3{margin:0;font-size:22px}
+.stagehead .tag{font-size:13px;color:var(--mut)}
+.stagebody{padding:24px 22px 26px}
+.xbtn{background:var(--paper);border:1px solid var(--line);border-radius:99px;width:36px;height:36px;font-size:17px;line-height:1;color:var(--ink)}
+.center{text-align:center}
+.mut{color:var(--mut)}
+.bigword{font-family:Fraunces,serif;font-size:clamp(56px,14vw,110px);font-weight:900;line-height:1.1;margin:8px 0 4px;min-height:130px;display:flex;align-items:center;justify-content:center}
+.stroopbtns{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:18px auto 0}
+@media(max-width:560px){.stroopbtns{grid-template-columns:repeat(2,1fr)}}
+.colbtn{border:0;border-radius:14px;padding:16px 8px;color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em}
+.colbtn:active{transform:scale(.96)}
+.pillrow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.pill{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+/* memory */
+.memgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:16px auto 0}
+@media(max-width:520px){.memgrid{grid-template-columns:repeat(3,1fr)}}
+.memcard{aspect-ratio:1;border:0;border-radius:14px;background:linear-gradient(150deg,#C98F4A,#A96F2E);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s ease,background .2s}
+.memcard svg{width:44%;height:44%}
+.memcard .q{font-family:Fraunces,serif;font-size:26px;font-weight:700}
+.memcard.up{background:var(--card);border:2px solid var(--gold);color:var(--ink)}
