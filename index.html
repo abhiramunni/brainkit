@@ -415,3 +415,44 @@ function recordGame(game,score){
 const GAMES={
   memory:{name:'Memory Match',short:'Memory',trains:'Short-term memory',desc:'Twelve cards, six pairs. Flip two at a time and clear the board in as few moves as you can.',color:'#B07D3C',bg:'#F6E8D2',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#B07D3C" stroke-width="1.8"><rect x="3" y="4" width="8" height="11" rx="2"/><rect x="13" y="9" width="8" height="11" rx="2"/></svg>'},
   stroop:{name:'Stroop Test',short:'Stroop',trains:'Focus & control',desc:'The word says RED but the ink is blue. Tap the colour of the ink, not the word — ten rounds, as fast as you can.',color:'#3E6B8E',bg:'#E2EBF1',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#3E6B8E" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'},
+  reaction:{name:'Reaction Tap',short:'Reaction',trains:'Reaction speed',desc:'Wait for green, then tap as fast as you can. Five rounds — tap too early and the round restarts.',color:'#5F7A4E',bg:'#E8EFE2',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#5F7A4E" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>'},
+  sequence:{name:'Number Sequence',short:'Sequence',trains:'Working memory',desc:'Watch the pads light up, then tap them back in the same order. Each round adds one more step.',color:'#C05F33',bg:'#F7E3D8',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#C05F33" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'}
+};
+const ORDER=['memory','stroop','reaction','sequence'];
+const GUIDES=[
+ {t:'Sleep 7–9 hours',p:'A tired brain forgets on purpose. Most memory consolidation happens in deep sleep — a late night costs more than a missed game.',try:'Try this: same bedtime for 7 days, screens off 30 minutes before.'},
+ {t:'Move your body',p:'A 20-minute walk raises blood flow to the brain and measurably helps attention afterwards. It beats a second coffee.',try:'Try this: walk while you take your next phone call.'},
+ {t:'Learn something new',p:'Novelty is the brain\u2019s favourite food. A new route home, a new recipe, ten new words — all of it counts as training.',try:'Try this: one new thing a day, however small.'},
+ {t:'Drink water',p:'Even mild dehydration slows thinking and shortens attention. If your head feels foggy by 4 PM, water is the cheapest fix.',try:'Try this: a glass of water before every coffee.'},
+ {t:'One thing at a time',p:'Multitasking is really rapid task-switching, and every switch costs focus. Single-tasking feels slower and works faster.',try:'Try this: phone in another room for one hour of work.'},
+ {t:'Rest is training too',p:'Focus is a muscle: it gets stronger with use and weaker without rest. A five-minute break is not slacking — it is the workout.',try:'Try this: after each game, look out a window for 20 seconds.'}
+];
+
+/* ---------- render: hero / cards / strip / bests / guides ---------- */
+function renderHero(){
+  const t=state.workouts[todayStr()]||{};
+  const total=totalOf(t);
+  const done=ORDER.filter(g=>t[g]!=null).length;
+  $('#todayTotal').textContent=total;
+  $('#ringFg').style.strokeDashoffset=(389.6*(1-total/400)).toFixed(1);
+  const lab=totalLabel(total);
+  $('#totalLabel').textContent=lab[0];
+  $('#totalHint').textContent=lab[1];
+  $('#todayCount').textContent=done+' of 4 games done';
+  $('#todayBar').style.width=(done/4*100)+'%';
+  $('#streakNum').textContent=streak();
+  const dots=$('#gameDots');dots.innerHTML='';
+  ORDER.forEach(g=>{
+    const d=document.createElement('div');
+    d.className='dot'+(t[g]!=null?' done':'');
+    d.title=GAMES[g].name+(t[g]!=null?': '+t[g]:' — not played yet');
+    d.innerHTML=t[g]!=null?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>':GAMES[g].short.slice(0,2);
+    dots.appendChild(d);
+  });
+  const btn=$('#startWorkout');
+  btn.textContent=done===0?'Start today\u2019s workout':(done<4?'Continue the workout':'Play the workout again');
+}
+function renderGames(){
+  const box=$('#gameCards');box.innerHTML='';
+  ORDER.forEach(g=>{
+    const info=GAMES[g];
