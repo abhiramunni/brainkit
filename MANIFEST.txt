@@ -1,0 +1,13 @@
+BrainKit
+index.html 1475279
+index-publish.html 52580
+README.md 3902
+favicon.svg 455
+.nojekyll 0
+LICENSE 1068
+404.html 934
+robots.txt 83
+qa-test.js 12250
+brainkit-hero.webp 387432
+brainkit-flatlay.webp 679586
+pubchunks 16 chunks
