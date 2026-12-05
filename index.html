@@ -528,3 +528,64 @@ function initIntro(){
   const delay=state.seen?1300:4000;
   setTimeout(hideIntro,delay);
   $('#introSkip').addEventListener('click',hideIntro);
+  intro.addEventListener('click',e=>{if(e.target===intro)hideIntro();});
+}
+const COACH=[
+ ['Four games, five minutes','Memory, focus, reaction and recall — one short game each. Play one, or run the whole workout in order.'],
+ ['Scores are honest','Each game scores out of 100 and your best is kept. A low score is not a failure — it is a baseline to beat.'],
+ ['Streaks keep you coming back','Finish all four games in a day and the day counts towards your streak. Miss a day and the streak restarts.']
+];
+let coachIdx=0;
+function showCoach(){if(state.seen)return;coachIdx=0;paintCoach();$('#coach').classList.add('open');}
+function paintCoach(){
+  $('#coachStep').textContent='Step '+(coachIdx+1)+' of 3';
+  $('#coachTitle').textContent=COACH[coachIdx][0];
+  $('#coachText').textContent=COACH[coachIdx][1];
+  $('#coachNext').textContent=coachIdx===2?'Start training':'Next';
+}
+function closeCoach(){ $('#coach').classList.remove('open');state.seen=true;save();}
+
+/* ---------- stage & results ---------- */
+let currentGame=null, workoutMode=false;
+function openGame(game,workout){
+  closeGameTimers();
+  currentGame=game;workoutMode=!!workout;
+  $('#stage').classList.add('open');
+  $('#stageTitle').textContent=GAMES[game].name;
+  $('#stageTag').textContent='Trains: '+GAMES[game].trains+'  ·  Scores out of 100';
+  if(game==='memory')startMemory();
+  else if(game==='stroop')startStroop();
+  else if(game==='reaction')startReaction();
+  else if(game==='sequence')startSequence();
+  safeScroll($('#stage'));
+}
+function closeStage(){closeGameTimers();$('#stage').classList.remove('open');currentGame=null;workoutMode=false;}
+function closeGameTimers(){
+  if(mem.timer){clearInterval(mem.timer);mem.timer=null;}
+  if(mem.flipBack){clearTimeout(mem.flipBack);mem.flipBack=null;}
+  if(react.timer){clearTimeout(react.timer);react.timer=null;}
+  if(seq.token){seq.token++;}
+}
+function showResult(game,score,detail){
+  const oldBest=state.best[game]||0;
+  const isBest=score>oldBest;
+  recordGame(game,score);
+  renderAll();
+  const t=state.workouts[todayStr()]||{};
+  const remaining=ORDER.filter(g=>t[g]==null);
+  let nextHtml='';
+  if(workoutMode&&remaining.length>0){
+    nextHtml='<button class="btn btn-primary" type="button" data-next="'+remaining[0]+'">Next game: '+GAMES[remaining[0]].name+'</button>';
+  }else if(workoutMode&&remaining.length===0){
+    const total=totalOf(t);
+    nextHtml='<div class="pill" style="margin:0 auto">Workout complete — today\u2019s total: <b>'+total+' of 400</b> &middot; '+totalLabel(total)[0]+'</div>';
+  }
+  $('#stageBody').innerHTML='<div class="result">'+
+    '<div class="scorenum">'+score+'<small> / 100</small></div>'+
+    (isBest?'<div><span class="newbest">New personal best</span></div>':'')+
+    '<h3>'+GAMES[game].name+' — done</h3><p>'+detail+'</p>'+
+    '<p class="mut">Best ever: '+(state.best[game]||0)+' &middot; Today so far: '+totalOf(state.workouts[todayStr()]||{})+' of 400</p>'+
+    '<div class="actions"><button class="btn btn-ghost" type="button" data-again="'+game+'">Play again</button>'+nextHtml+
+    '<button class="btn btn-ghost" type="button" data-close="1">Back to games</button></div></div>';
+  $('#stageBody').querySelectorAll('[data-again]').forEach(b=>b.addEventListener('click',()=>openGame(b.getAttribute('data-again'),workoutMode)));
+  $('#stageBody').querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>openGame(b.getAttribute('data-next'),true)));
