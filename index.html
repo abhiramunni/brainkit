@@ -456,3 +456,75 @@ function renderGames(){
   const box=$('#gameCards');box.innerHTML='';
   ORDER.forEach(g=>{
     const info=GAMES[g];
+    const best=state.best[g]||0;
+    const card=document.createElement('div');
+    card.className='card gcard';
+    card.style.setProperty('--gc',info.color);
+    card.style.setProperty('--gcbg',info.bg);
+    card.innerHTML='<div class="ic">'+info.icon+'</div><h3>'+info.name+'</h3><p>'+info.desc+'</p>'+
+      '<p class="mut" style="font-size:13px">Trains: <b style="color:var(--ink)">'+info.trains+'</b> &middot; About a minute &middot; Scores out of 100</p>'+
+      '<div class="meta"><span class="best">Best score <b>'+best+'</b></span>'+
+      '<button class="btn btn-primary btn-sm" type="button" data-play="'+g+'">Play</button></div>';
+    box.appendChild(card);
+  });
+  box.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>openGame(b.getAttribute('data-play'),false)));
+}
+function renderStrip(){
+  const strip=$('#weekStrip');strip.innerHTML='';
+  for(let off=-6;off<=0;off++){
+    const iso=dayStr(off);
+    const w=state.workouts[iso];
+    const total=totalOf(w);
+    const d=new Date(iso+'T12:00:00');
+    const el=document.createElement('div');
+    el.className='card day'+(off===0?' sel':'');
+    el.setAttribute('data-day',iso);
+    el.innerHTML='<div class="dl">'+d.toLocaleDateString('en-IN',{weekday:'short'})+' '+d.getDate()+'</div>'+
+      '<div class="bar"><i class="'+(w?'':'none')+'" style="height:'+Math.max(4,total/400*64)+'px"></i></div>'+
+      '<div class="tot">'+(w?total:'—')+'<small>'+(w?'of 400':'no workout')+'</small></div>';
+    el.addEventListener('click',()=>showDay(iso,el));
+    strip.appendChild(el);
+  }
+  showDay(dayStr(0),strip.querySelector('[data-day="'+dayStr(0)+'"]'));
+}
+function showDay(iso,el){
+  $$('#weekStrip .day').forEach(x=>x.classList.remove('sel'));
+  if(el)el.classList.add('sel');
+  const w=state.workouts[iso];
+  const box=$('#dayDetail');
+  if(!w){box.textContent=fmtDay(iso)+' — no workout logged. Play a game and it will appear here.';return;}
+  const parts=ORDER.map(g=>GAMES[g].short+' '+(w[g]!=null?w[g]:'—')).join('  ·  ');
+  box.textContent=fmtDay(iso)+' — '+parts+'.  Total '+totalOf(w)+' of 400.';
+}
+function renderBests(){
+  const grid=$('#bestGrid');grid.innerHTML='';
+  ORDER.forEach(g=>{
+    const info=GAMES[g];
+    const best=state.best[g]||0;
+    const t=document.createElement('div');
+    t.className='card besttile';
+    t.innerHTML='<div class="g">'+info.name+'</div><div class="n">'+best+'<small> / 100</small></div>'+
+      '<p>'+info.trains+'</p><button class="btn btn-ghost btn-sm" type="button" data-play="'+g+'">Beat it</button>';
+    grid.appendChild(t);
+  });
+  grid.querySelectorAll('[data-play]').forEach(b=>b.addEventListener('click',()=>openGame(b.getAttribute('data-play'),false)));
+}
+function renderGuides(){
+  const grid=$('#guideGrid');grid.innerHTML='';
+  GUIDES.forEach(gd=>{
+    const el=document.createElement('div');
+    el.className='card guide';
+    el.innerHTML='<h3>'+gd.t+'</h3><p>'+gd.p+'</p><div class="try"><b>Try this:</b> '+gd.try.replace(/^Try this:\s*/,'')+'</div>';
+    grid.appendChild(el);
+  });
+}
+function renderAll(){renderHero();renderGames();renderStrip();renderBests();renderGuides();}
+
+/* ---------- intro & coach ---------- */
+function hideIntro(){const i=$('#intro');if(i)i.classList.add('done');}
+function initIntro(){
+  const intro=$('#intro');
+  if(state.seen)intro.classList.add('quick');
+  const delay=state.seen?1300:4000;
+  setTimeout(hideIntro,delay);
+  $('#introSkip').addEventListener('click',hideIntro);
