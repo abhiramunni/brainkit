@@ -876,3 +876,23 @@ function init(){
   $('#eraseAll').addEventListener('click',function(){
     if(!eraseArmed){eraseArmed=true;this.textContent='Tap again to erase everything';setTimeout(()=>{eraseArmed=false;this.textContent='Erase all data';},4000);return;}
     try{localStorage.removeItem(LS);}catch(e){}
+    state={seen:true,samples:false,best:{memory:0,stroop:0,reaction:0,sequence:0},workouts:{}};
+    save();renderAll();this.textContent='Erase all data';eraseArmed=false;toast('All data erased');
+  });
+  setTimeout(showCoach,state.seen?0:4500);
+}
+window.BrainKit={
+  get state(){return state;},
+  scoreMemory:scoreMemory,scoreStroop:scoreStroop,scoreReaction:scoreReaction,scoreSequence:scoreSequence,
+  totalOf:totalOf,totalLabel:totalLabel,streak:streak,recordGame:recordGame,
+  openGame:openGame,closeStage:closeStage,startWorkout:startWorkout,
+  _debug:{
+    reactGo:function(){if(react.timer)clearTimeout(react.timer);react.phase='go';react.start=Date.now();renderReaction();},
+    seqSet:function(arr){seq.sequence=arr.slice();seq.input=[];seq.showing=false;renderSequence();},
+    mem:function(){return mem;},stroop:function(){return stroop;},react:function(){return react;},seq:function(){return seq;}
+  }
+};
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+</script>
+</body>
+</html>
