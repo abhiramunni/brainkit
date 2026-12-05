@@ -718,3 +718,82 @@ function renderReaction(){
   }else if(react.phase==='go'){
     pad='<div class="reactpad go" id="reactPad"><h3>TAP NOW</h3><p>As fast as you can.</p></div>';
   }else if(react.phase==='foul'){
+    pad='<div class="reactpad foul" id="reactPad"><h3>Too soon</h3><p>That was a false start. Take a breath and try again.</p></div>'+
+      '<div class="center" style="margin-top:16px"><button class="btn btn-primary" type="button" id="reactArm">Try round '+(react.round+1)+' again</button></div>';
+  }
+  body.innerHTML='<p class="center mut" style="margin:0">Average human reaction to a colour change is about 250 ms. Under 200 ms is quick; under 180 ms is sharp.</p>'+pad+timesHtml+
+    '<div class="pillrow"><span class="pill">Round <b>'+(react.round+1)+' of 5</b></span><span class="pill">False starts: <b>'+react.fouls+'</b></span></div>';
+  const arm=$('#reactArm');
+  if(arm)arm.addEventListener('click',reactArm);
+  const rp=$('#reactPad');
+  if(rp)rp.addEventListener('click',reactTap);
+}
+function reactArm(){
+  react.phase='wait';
+  renderReaction();
+  const delay=1200+Math.random()*2000;
+  react.timer=setTimeout(()=>{react.phase='go';react.start=Date.now();renderReaction();},delay);
+}
+function reactTap(){
+  if(react.done)return;
+  if(react.phase==='wait'){
+    react.fouls++;
+    if(react.timer){clearTimeout(react.timer);react.timer=null;}
+    react.phase='foul';
+    renderReaction();
+    return;
+  }
+  if(react.phase==='go'){
+    const ms=Date.now()-react.start;
+    react.times.push(ms);
+    react.round++;
+    if(react.round>=5){finishReaction();}
+    else{react.phase='idle';renderReaction();}
+  }
+}
+function finishReaction(){
+  react.done=true;
+  if(react.timer){clearTimeout(react.timer);react.timer=null;}
+  const avg=Math.round(react.times.reduce((a,b)=>a+b,0)/react.times.length);
+  const score=scoreReaction(avg);
+  showResult('reaction',score,'Average reaction <b>'+avg+' ms</b> across 5 rounds ('+react.times.join(', ')+' ms). 180 ms scores 100; every 4 ms slower costs a point.');
+}
+
+/* ---------- Number Sequence ---------- */
+let seq={level:0,sequence:[],input:[],showing:false,successes:0,token:0,done:false};
+function startSequence(){
+  seq={level:0,sequence:[],input:[],showing:false,successes:0,token:seq.token+1,done:false};
+  nextSeqLevel();
+}
+function nextSeqLevel(){
+  seq.level++;
+  const len=2+seq.level;
+  seq.sequence=[];
+  for(let i=0;i<len;i++)seq.sequence.push(Math.floor(Math.random()*9));
+  seq.input=[];
+  showSequence();
+}
+function showSequence(){
+  seq.showing=true;
+  renderSequence();
+  const myToken=seq.token;
+  let i=0;
+  const step=function(){
+    if(myToken!==seq.token||seq.done)return;
+    if(i>0)unlightPad(seq.sequence[i-1]);
+    if(i>=seq.sequence.length){seq.showing=false;renderSequence();return;}
+    lightPad(seq.sequence[i]);
+    i++;
+    setTimeout(step,650);
+  };
+  setTimeout(step,500);
+}
+function lightPad(n){const p=document.querySelector('.pad[data-pad="'+n+'"]');if(p)p.classList.add('lit');}
+function unlightPad(n){const p=document.querySelector('.pad[data-pad="'+n+'"]');if(p)p.classList.remove('lit');}
+function renderSequence(){
+  const body=$('#stageBody');
+  let html='<p class="center mut" style="margin:0">'+(seq.showing?'Watch carefully&hellip;':'Your turn — tap the pads back in the same order.')+'</p>'+
+    '<div class="pillrow"><span class="pill">Level <b>'+seq.level+'</b> &middot; '+seq.sequence.length+' steps</span><span class="pill">Levels cleared: <b>'+seq.successes+'</b></span></div>'+
+    '<div class="seqgrid">';
+  for(let i=0;i<9;i++){
+    const cls=seq.input.indexOf(i)>=0&&seq.input[seq.input.length-1]===i?' lit':'';
