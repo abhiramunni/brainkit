@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainKit — Train Your Brain in 5 Minutes a Day</title>
+<meta name="description" content="Four quick brain games — memory, focus, reaction and recall — one daily workout, your scores saved on your device. No account, no server.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF6EF; --card:#FFFDF8; --ink:#2B2118; --ink2:#3A2E22; --mut:#6B5B49;
+  --line:#E7DCC8; --bronze:#B07D3C; --gold:#D9A441; --terra:#C05F33;
+  --sage:#5F7A4E; --red:#A63D2F; --blue:#3E6B8E;
+  --shadow:0 10px 30px rgba(43,33,24,.10); --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--terra)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#241A10,#3A2A16 55%,#5C3D1E);color:#FAF6EF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s ease,visibility .6s}
+#intro.done{opacity:0;visibility:hidden;pointer-events:none}
+#intro .logo{width:92px;height:92px;border-radius:50%;background:rgba(250,246,239,.10);border:1px solid rgba(250,246,239,.35);display:flex;align-items:center;justify-content:center;animation:pop 1s ease both}
+#intro .logo svg{width:52px;height:52px}
+#intro h1{font-size:clamp(44px,9vw,76px);margin:18px 0 6px;font-weight:900;letter-spacing:.01em;animation:rise .8s .25s ease both}
+#intro p{margin:0;font-size:clamp(16px,3.4vw,20px);color:#E9D9BE;animation:rise .8s .5s ease both}
+#intro .bar{width:min(280px,70vw);height:4px;background:rgba(250,246,239,.25);border-radius:99px;margin-top:34px;overflow:hidden;animation:rise .8s .7s ease both}
+#intro .bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;animation:fill 3.6s .3s ease forwards}
+#intro.quick .bar i{animation-duration:1s}
+#intro .skip{margin-top:22px;background:none;border:1px solid rgba(250,246,239,.5);color:#FAF6EF;border-radius:99px;padding:9px 20px;font-size:14px;animation:rise .8s .85s ease both}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes fill{to{width:100%}}
+/* ---------- header ---------- */
+header.top{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
